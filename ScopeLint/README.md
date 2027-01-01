@@ -1,83 +1,260 @@
-# ScopeLint · Round 2
+<div align="center">
 
-ScopeLint turns client requests into an editable specification. **Start Analysis** opens the text and file input. **Try Sample** opens the editable café project with four example verifications. **Open workspace** resumes the current draft.
+# 🔍 ScopeLint
 
-## Two-minute demo
+### Lint the scope before you write the code.
 
-1. Choose **Start Analysis**, select **Clinic** and click **Analyze request**. This uses local English rules. To use Google instead, connect Gemini first and opt in on the input form.
-2. In **Analysis**, open **Online payments**. Compare the two passages and click a highlighted phrase to jump to its finding. Use **Verify** for supported requirements. Dismissed findings can be restored through the filter.
-3. In **Clarification Questions**, select questions to copy for the client. For the demo, record a sample payment decision. Record approval only when the client has confirmed it.
-4. Click **Spec readiness** for a breakdown and remaining blockers. Open **Specification Preview** to check unresolved decisions, then **Export specification** to download Markdown or print to PDF.
-5. **Save** stores a copy. **Settings** contains projects, sample requests, keyboard shortcuts, Gemini configuration and privacy controls. Saved projects reopen as working copies. Use the ScopeLint logo to go home.
+**ScopeLint turns messy client requests into clear, evidence-backed specifications.**
+It flags vague requirements, missing decisions and contradictions before they become rework.
 
-The workspace labels a successful Gemini review, local-only analysis and automatic fallback separately. Earlier drafts without fallback metadata retain their original analysis label.
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_ScopeLint-2563eb?style=for-the-badge)](https://scopelint.techtitans-scopelint.workers.dev/)
 
-## Local setup
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers_+_D1-F38020?logo=cloudflare&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google-Gemini_(optional)-8E75B2?logo=googlegemini&logoColor=white)
 
-Use Node 24 and npm. The project uses a Next.js-compatible React/TypeScript app through Vinext, a Worker API and a D1 SQLite database. These replace the proposed Python and Supabase services for the hosted prototype. The UI uses custom CSS. No external model key is required for local extraction.
+**Built by Team Tech Titans**
 
-From the extracted directory run these commands in order. Run the migration once per fresh local database.
+</div>
 
-```sh
+---
+
+## 💥 The problem
+
+A client writes: *“I’m looking to build a simple ordering app for my café. Customers should be able to pay online…”*
+
+It sounds simple. But who can see order status? Pickup or delivery? Which payment provider? What about refunds?
+
+Questions nobody asks at the start turn into scope creep, missed deadlines and disputes later.
+
+## 💡 The solution
+
+ScopeLint works like a code linter, but for **client requirements**. Paste a request and get findings that you can check against the client’s own words.
+
+From the built-in café sample, local analysis alone surfaces:
+
+| Finding | Type | Question to ask the client |
+|---|---|---|
+| Order tracking | 🟡 Ambiguous | Who needs to track orders, and which status updates should they see? |
+| Order fulfillment | 🔴 Gap | Should customers pick up, request delivery, or have both options? |
+| Payment provider | 🔴 Gap | Which payment provider and methods should checkout support? |
+| Refund policy | 🟠 Gap | Can customers cancel a paid order, and who can issue a refund? |
+
+---
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    A[📄 Paste text or<br/>upload TXT / PDF] --> B{Analyze}
+    B --> C[Local rule engine]
+    B -. opt-in .-> D[Google Gemini]
+    C --> E[Findings linked<br/>to source text]
+    D --> E
+    E --> F[✅ Verify and<br/>answer questions]
+    F --> G[📊 Readiness score]
+    G --> H[📤 Markdown / PDF spec]
+```
+
+---
+
+## ✨ Features
+
+### 🧠 Analysis
+- **Six finding types:** Supported, Ambiguous, Gap, Excluded, Conflict and Unsupported, each with High, Medium or Low risk.
+- **Contradiction detection:** for example, “We do not need online payments” followed by “Patients must pay online”.
+- **Works without an AI key:** a local English rule engine handles analysis.
+- **Optional Gemini review:** adds AI suggestions, labelled as such. If Gemini fails, ScopeLint shows why and falls back to local findings.
+
+### 🔎 Evidence-first review
+- Click a highlighted phrase to jump to its finding.
+- Compare conflicting passages.
+- Select any text in the request to create your own finding.
+- Verify, answer, dismiss, restore and undo.
+
+### ❓ Clarification and readiness
+- Copy selected questions to send to your client.
+- Record answers and client approvals.
+- See a readiness score with its breakdown and remaining blockers.
+
+### 📐 Release planning
+- Detects budget and timeline mentioned in the request.
+- Estimates labour cost and team capacity from your hours and rate.
+- Warns when a short release packs in many features.
+- Set a **baseline** and see what was added, removed or changed in a revised request.
+
+### 📤 Export and workspace
+- Export the specification as **Markdown** or **print to PDF**.
+- Save and reopen projects (requires an authenticated deployment, see [Deployment note](#-deployment-note)).
+- Four sample projects: café, clinic, campus festival and storefront.
+
+### ⌨️ Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| `J` / `K` | Move between findings |
+| `/` | Search |
+| `F` | Focus on one finding |
+| `Esc` | Return to the list |
+
+---
+
+## 🎬 Two-minute demo
+
+1. Open the **[live demo](https://scopelint.techtitans-scopelint.workers.dev/)** and click **Start Analysis**.
+2. Choose the **Clinic** sample and click **Analyze request**.
+3. Open **Online payments** to see the contradiction, with both passages side by side.
+4. In **Clarification Questions**, select questions to send to the client.
+5. Record an example decision and watch **Spec readiness** update.
+6. Open **Specification Preview** and **Export specification**.
+
+---
+
+## 📊 Readiness score
+
+| Measure | Weight |
+|---|---|
+| High-risk gaps and conflicts resolved | 35% |
+| Requirement coverage | 30% |
+| Ambiguities resolved | 20% |
+| Client confirmation | 15% |
+
+Measures with nothing to count are left out and the rest are rescaled. The score reflects **known findings only**. It is not a guarantee that a spec is complete.
+
+---
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Next.js-compatible app on Vinext and Vite, custom CSS |
+| Backend | Cloudflare Workers |
+| Database | Cloudflare D1 (SQLite), Drizzle schema and migrations |
+| Validation | Zod |
+| AI (optional) | Google Gemini API |
+| File parsing | PDF.js |
+
+---
+
+## 🚀 Run locally
+
+**Requirements:** Node.js 22.13 or newer, and npm.
+
+```bash
+git clone https://github.com/amansingh112007-max/ScopeLint.git
+cd ScopeLint/ScopeLint
+
 npm ci
 npm run build
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_smart_agent_zero.sql
+
+# Run once for a fresh local database
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js \
+  d1 execute DB --local --config dist/server/wrangler.json \
+  --persist-to .wrangler/state --file drizzle/0000_smart_agent_zero.sql
+
 npm run dev
 ```
 
-Open the local address printed by the dev server. Local development emulates an account for testing. Keep it on loopback. A standalone production deployment requires a trusted identity gateway that strips untrusted identity headers and sets the authenticated account ID. The private hosted version uses the platform gateway.
+Open the address printed in the terminal.
 
-Run `npm test` for extraction, evidence, export, redaction, file validation and API tests. Run `npx tsc --noEmit` for type checks. Tests use an in-memory SQLite adapter and a mock Gemini response.
+### Gemini setup (optional)
 
-## Gemini review
+- **In the app:** go to **Settings → Connect Gemini** and paste a key from [Google AI Studio](https://aistudio.google.com/apikey). The key stays in memory only until you disconnect or reload.
+- **On the server:** set `GEMINI_API_KEY` as a Worker secret, or put it in an untracked `.dev.vars` file.
+- **Model:** `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`.
 
-1. Choose **Settings → Connect Gemini** or use the connection link on the request form. If the server has no key, paste a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) into the password field in ScopeLint. Do not share it in a client brief, source code or chat.
-2. Choose **Run full test** for a live synthetic review, or **Test connection** for a shorter payment check without storage. Each option makes one Google API request and may incur charges. The URL fragment `#gemini` opens the connection dialog without sending anything to Google.
+Requests are limited to **20 per account per hour**. Google may charge for API usage.
 
-   The full test sends only the displayed sample. It checks that Gemini identified a required payment and an excluded delivery option, verifies the quotes, simulates a reviewer recording a payment decision, saves and reads back a temporary private draft, and checks the generated Markdown. It then deletes that draft and confirms removal. Leave the tab open until the result appears. If the tab closes early, check saved projects for a leftover draft named “ScopeLint test” followed by an ID. Your own drafts are untouched. Local fallback cannot pass the test.
-3. Select Review current request to inspect the text, or create a new project. Confirm the text and select Analyze with Gemini. Clear the Gemini checkbox to keep analysis local. If Gemini fails, the app shows a reason and uses local findings.
-4. Review the matched claims, including those marked Gemini suggestion. Click a highlighted phrase to open its finding. J and K move between findings. The slash key opens search. Undo restores the previous change to a finding. Use F to focus on one finding and Escape to return to the list. Hovering over a row previews its evidence. Selecting text in the client request lets you create a finding directly from that selection. Use the three header tabs to switch views. The project menu opens sample requests, keyboard shortcuts and privacy settings.
-5. To remove a tab key, choose **Settings → Gemini connected → Disconnect**. The application holds this key in memory until disconnection, page reload or page exit. With **Direct to Google**, the default for a personal key, an authenticated call to ScopeLint reserves quota without sending your key or prompt. The browser then sends the request to Google with the key in a header. **Via ScopeLint** routes the request and key through the authenticated Worker instead. Both paths require explicit submission and share the same quota. There is no automatic retry. The project schema excludes keys. Avoid shared browsers.
+---
 
-Alternatively set GEMINI_API_KEY as a Worker secret, or place it in an untracked .dev.vars for local testing and restart. A configured server key takes precedence and is not sent to the browser. GEMINI_MODEL defaults to the stable gemini-3.5-flash-lite model with minimal thinking. Direct requests have a 90-second deadline; via ScopeLint the Google request has a 75-second deadline and the browser allows 90 seconds for the server reply. Other ScopeLint requests retain a 28-second deadline. The connection dialog shows the current phase and elapsed time. Provider HTTP timeouts are reported separately from ScopeLint’s own deadline. No automatic retries. After an interrupted request, check Google AI Studio for usage before retrying. Probe calls and analysis share the 20 requests per account per hour limit.
+## 🧪 Testing
 
-### Test coverage
-
-Run `npm test` for the automated checks. The live test is skipped by default. With `GEMINI_API_KEY` already set in the environment, `SCOPELINT_LIVE=1 npm test` enables one real request to Google using local SQLite and a simulated identity. The in-app full test uses the current environment’s account and database. Run the simulated workflow from the repository root with the following command.
-
-```sh
-npm run test:workflow
+```bash
+npm test               # extraction, evidence, export, redaction, file and API tests
+npm run test:workflow  # simulated end-to-end user flow
+npx tsc --noEmit       # type check
 ```
 
-This exercises the actual React components, Worker functions and SQLite statements. It simulates the DOM, clipboard, identity headers and Gemini responses. The simulation does not verify browser layout, Google connectivity or a live API key.
+The automated tests use an in-memory database and a mock Gemini response. A live Gemini test is skipped by default. To run it, set `GEMINI_API_KEY` and `SCOPELINT_LIVE=1`.
 
-## Project map
+---
 
-- app/Showcase.tsx contains the landing page and the shared wordmark.
-- app/page.tsx and app/forms.tsx contain the review, intake and export controls.
-- lib/provider.ts handles the Google API call, response validation and error mapping for both connection methods.
-- lib/live.ts runs Gemini analysis and the synthetic full test.
-- lib/engine.ts contains schemas, English language rules, source offsets, risk and scoring.
-- lib/brief.ts produces the brief sections and escaped Markdown.
-- lib/file.ts and public/extract.js handle input, masking and time-limited PDF parsing.
-- worker/api.ts owns authenticated CRUD, payload limits, opt-in AI and its per-account quota.
-- db/schema.ts and drizzle contain the data model and migration.
+## 📁 Project structure
 
-## Limits and privacy
+```text
+ScopeLint/
+├── app/          # Landing page, workspace, forms, planning and Gemini UI
+├── lib/
+│   ├── engine.ts    # Rules, schemas, risk and scoring
+│   ├── brief.ts     # Specification and Markdown output
+│   ├── planning.ts  # Budget, timeline and baseline comparison
+│   ├── provider.ts  # Gemini calls and validation
+│   ├── live.ts      # Gemini analysis and full test
+│   └── file.ts      # File input and masking
+├── worker/       # API and Worker entry point
+├── db/           # Database schema
+├── drizzle/      # SQL migrations
+├── public/       # PDF parser, font and static assets
+└── tests/        # Automated tests
+```
 
-- Local extraction uses English phrase rules and fallback sentences. It can miss or misclassify unfamiliar requests, complex negation and implicit constraints. A matching quote alone cannot prove meaning. Read the full passage before verifying.
-- Readiness weights are 30% coverage, 35% high-risk gaps/conflicts, 20% ambiguities and 15% approval. Inapplicable weights are removed. Every active finding counts as a client decision in this prototype. All must be reviewed and approved to display completion. The number measures known items only.
-- TXT or text-based PDF only, 3 MB, 25 PDF pages and 20,000 characters. The worker stops after 12 seconds. No OCR. Check extracted text, especially multi-column layouts. The masking helper is heuristic. Review filenames too.
-- Up to 30 working drafts are retained in this browser tab. Reanalysis creates a separate draft. Clearing the tab drafts restores the sample. Avoid shared devices. Private Save stores full text in D1. It overwrites the same project ID. Database records are scoped to the signed-in owner. Up to 100 saved projects per owner. Delete saved projects separately. No application-level end-to-end encryption.
-- Authenticated API calls use account-scoped parameterized queries, a custom header, same-origin checks on writes and bounded JSON. Gemini calls are limited to 20 attempts per account per hour. No uploaded file binaries are saved. An exported document contains source excerpts and leaves the app’s access controls.
-- This is a prototype. Client reply links, verified client identity, signed approval history, full revision comparison and OCR are outside this round. Perform browser, privacy and security review before production use.
+### API routes
 
-Bundled assets include PDF.js 5.6.205 and the DM Sans Latin variable font. Their licenses are in public/.
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/config` | AI availability and model |
+| GET | `/api/projects` | List projects, or load one with `?id=` |
+| POST | `/api/projects` | Save a project |
+| POST | `/api/remove` | Delete a project |
+| POST | `/api/analyze` | Gemini analysis |
+| POST | `/api/gemini-test` | Test the Gemini connection |
+| POST | `/api/gemini-direct` | Reserve quota for a direct browser call |
 
-## Release planning
+All routes require an authenticated account.
 
-Expand **Feasibility and scope changes** below the client request in Analysis. Check the detected budget and duration before entering total estimated hours, weekly team hours and an hourly rate in the displayed currency. Cost covers labor only. Capacity assumes uniform weekly availability and 30-day months. The short-release warning uses a heuristic of five or more distinct requested capabilities in two weeks or less. These checks cannot guarantee delivery.
+---
 
-Use **Set baseline** before revising a request, or let the first reanalysis capture the prior draft. Use **Edit request** and supply the complete revised text. Compare added, missing and reintroduced work, changes to evidence and answers, and budget or timeline changes. Recheck estimates when scope or currency changes. The comparison matches normalized finding titles and keeps up to 160 characters per evidence excerpt and answer. Renames can appear as removals and additions. Some wording changes can go undetected. Review changes manually before accepting work.
+## 🔐 Security and privacy
 
-The baseline remains in the draft and can include earlier text in exports. Use **Manage baseline** to replace or remove it before sharing. Existing saved analyses keep their original findings until reanalyzed.
+- AI analysis is **opt-in**.
+- Database queries are parameterized and scoped to the signed-in owner.
+- Writes are checked for same origin, and request sizes are limited.
+- Production builds send a Content Security Policy and other security headers.
+- A masking helper can hide emails, phone numbers and secrets. It is heuristic, so review text before sharing.
+- There is no application-level end-to-end encryption.
+
+### 🌐 Deployment note
+
+The API trusts the `oai-authenticated-user-id` header. A production deployment **must** sit behind a trusted identity gateway that removes client-supplied identity headers and sets the real account ID. Without one, saving and Gemini features will not work for normal visitors.
+
+---
+
+## ⚠️ Current limitations
+
+- Local analysis is English-only and can miss or misread complex wording.
+- Uploads: TXT or text-based PDF, up to 3 MB, 25 pages and 20,000 characters. No OCR.
+- Up to 100 saved projects per account.
+- Approvals are recorded by the reviewer, not verified with the client.
+- This is a prototype and needs a security review before production use.
+
+## 🗺️ Roadmap
+
+- [ ] Public sign-in for saved projects
+- [ ] Client reply links and verified approvals
+- [ ] Signed approval history
+- [ ] Full revision comparison
+- [ ] OCR for scanned documents
+- [ ] Multi-language analysis
+
+---
+
+<div align="center">
+
+**ScopeLint · Team Tech Titans**
+
+*Ask the hard questions before the first line of code.*
+
+⭐ If you find ScopeLint useful, give the repository a star!
+
+</div>
