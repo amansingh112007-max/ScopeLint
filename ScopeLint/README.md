@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔍 ScopeLint
+# 🔍 ScopeLint 
 
 ### Lint the scope before you write the code.
 
