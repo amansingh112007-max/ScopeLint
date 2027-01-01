@@ -254,8 +254,8 @@ The API trusts the `oai-authenticated-user-id` header. A production deployment *
 | Name | Role |
 |---|---|
 | [Aman Kumar Singh](https://github.com/amansingh112007-max) | Team Lead / Backend & AI |
-| Tarun Yadav | Frontend Engineer |
-| Ayush Chaurasiya | Full-Stack / DB Engineer |
+| [Tarun Yadav](https://github.com/tarun18-arc) | Frontend Engineer |
+| [Ayush Chaurasiya](https://github.com/ayushh9009) | Full-Stack / DB Engineer |
 | Tushar Chandra Das | Product / QA / Pitch |
 
 ---
