@@ -143,7 +143,7 @@ Measures with nothing to count are left out and the rest are rescaled. The score
 
 ```bash
 git clone https://github.com/amansingh112007-max/ScopeLint.git
-cd ScopeLint/ScopeLint
+cd ScopeLint
 
 npm ci
 npm run build
