@@ -1,0 +1,151 @@
+.topbar {
+  background: #fff;
+  color: #10101a;
+}
+.barInner {
+  max-width: 1350px;
+  margin: auto;
+  min-height: 66px;
+  padding: 0 clamp(16px, 3.15vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wordmark {
+  font-size: 21px;
+  letter-spacing: -0.9px;
+  font-weight: 775;
+}
+.topbar button:hover,
+.topbar button.current {
+  color: #1a53ce;
+}
+.topbar button:focus-visible {
+  outline-color: #2563eb;
+  outline-offset: -3px;
+}
+.showcase {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.showcase main {
+  width: min(1000px, 90%);
+  margin: auto;
+  padding: clamp(64px, 10vh, 128px) 0;
+}
+.intro {
+  text-align: center;
+  margin: auto;
+  max-width: 810px;
+}
+.intro h1 {
+  color: white;
+  font:
+    700 clamp(36px, 5.5vw, 74px) / 1.06 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.intro p {
+  margin: 24px auto 30px;
+  max-width: 610px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.introActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.introActions button {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-size: 16px;
+}
+.workflow {
+  margin: clamp(64px, 11vh, 126px) 0 0;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--edge);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.workflow strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+.workflow strong:before {
+  content: counter(list-item, decimal-leading-zero);
+  margin-right: 10px;
+  color: var(--accent);
+  font: 550 14px monospace;
+}
+.workflow li:nth-child(2) strong:before {
+  color: #c49bff;
+}
+.workflow li:last-child strong:before {
+  color: #fbb276;
+}
+.showcase footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .workflow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 24px;
+    margin-top: 48px;
+  }
+  .workflow strong {
+    margin-bottom: 2px;
+  }
+  .showcase main {
+    padding: 48px 0;
+  }
+  .intro p {
+    margin: 18px auto 24px;
+  }
+  .introActions button {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .barInner {
+    min-height: 58px;
+    gap: 6px;
+  }
+  .wordmark {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .wordmark img {
+    width: 24px;
+    height: 24px;
+  }
+  .showcase nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .introActions {
+    flex-direction: column;
+  }
+  .showcase nav svg {
+    display: none;
+  }
+}
