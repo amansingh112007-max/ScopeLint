@@ -249,6 +249,17 @@ The API trusts the `oai-authenticated-user-id` header. A production deployment *
 
 ---
 
+## 👥 Team Tech Titans
+
+| Name | Role |
+|---|---|
+| [Aman Kumar Singh](https://github.com/amansingh112007-max) | Team Lead / Backend & AI |
+| Tarun Yadav | Frontend Engineer |
+| Ayush Chaurasiya | Full-Stack / DB Engineer |
+| Tushar Chandra Das | Product / QA / Pitch |
+
+---
+
 <div align="center">
 
 **ScopeLint · Team Tech Titans**
