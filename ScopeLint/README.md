@@ -1,4 +1,4 @@
-# ScopeLint · Round 2
+# ScopeLint · 
 
 ScopeLint turns client requests into an editable specification. **Start Analysis** opens the text and file input. **Try Sample** opens the editable café project with four example verifications. **Open workspace** resumes the current draft.
 
